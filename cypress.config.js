@@ -1,0 +1,25 @@
+    import { defineConfig } from 'cypress';
+    import createBundler from '@bahmutov/cypress-esbuild-preprocessor';
+    import { addCucumberPreprocessorPlugin } from '@badeball/cypress-cucumber-preprocessor';
+    import { createEsbuildPlugin } from '@badeball/cypress-cucumber-preprocessor/esbuild';
+
+    export default defineConfig({
+      e2e: {
+        specPattern: '**/*.feature', // Or adjust to include your feature files
+        async setupNodeEvents(on, config) {
+          await addCucumberPreprocessorPlugin(on, config);
+
+          on(
+            'file:preprocessor',
+            createBundler({
+              plugins: [createEsbuildPlugin(config)],
+            })
+          );
+          return config;
+        },
+
+         env: {
+      cities: ['Boston', 'Paris', 'Berlin', 'Buenos Aires']
+         },
+      },
+    });

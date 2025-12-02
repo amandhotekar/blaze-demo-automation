@@ -1,0 +1,32 @@
+{
+  "name": "blaze-demo-automation",
+  "version": "1.0.0",
+  "description": "Cypress Cucumber BDD automation for BlazeDemo flight purchase",
+  "main": "index.js",
+  "scripts": {
+    "cy:open": "cypress open",
+    "cy:run": "cypress run",
+    "test1": "cypress run --env deptCity=Boston,desCity=Berlin,flightSeq=2",
+    "test2": "cypress run",
+    "test3": "cypress run --env deptCity=Boston,desCity=Boston,flightSeq=1",
+    "test4": "cypress run --env deptCity=Paris,desCity=Berlin,flightSeq=0",
+    "test5": "cypress run --env deptCity=London,desCity=Mexico,flightSeq=1"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "devDependencies": {
+    "@badeball/cypress-cucumber-preprocessor": "^18.0.6",
+    "@bahmutov/cypress-esbuild-preprocessor": "^2.2.7",
+    "@cypress/webpack-preprocessor": "^6.0.1",
+    "cypress": "^13.17.0",
+    "cypress-cucumber-preprocessor": "^4.3.1",
+    "faker": "^5.5.3"
+  },
+  "cypress-cucumber-preprocessor": {
+    "nonGlobalStepDefinitions": false,
+    "stepDefinitions": [
+      "cypress/support/step_definitions/*.js"
+    ]
+  }
+}
